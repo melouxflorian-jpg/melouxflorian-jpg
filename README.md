@@ -10,22 +10,23 @@ Native LSF signer. ~10 years in sign language technology. I write the pipeline m
 
 ---
 
-## 🤗 Open dataset - CLERC Épée v0.3
+## 🤗 Open dataset - CLERC Épée v0.4
 
 [![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-CLERC--DATA%2Fepee-yellow?style=for-the-badge)](https://huggingface.co/datasets/CLERC-DATA/epee)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-blue?style=for-the-badge)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![Downloads](https://img.shields.io/badge/Downloads-1k%2B-green?style=for-the-badge)](https://huggingface.co/datasets/CLERC-DATA/epee)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22081248-1682D4?style=for-the-badge)](https://doi.org/10.5281/zenodo.22081248)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23587708-1682D4?style=for-the-badge)](https://doi.org/10.5281/zenodo.23587708)
 
 **→ [huggingface.co/datasets/CLERC-DATA/epee](https://huggingface.co/datasets/CLERC-DATA/epee)**
 
 An open, AI-grade ASL keypoint corpus. Free to download, free for research.
 
-- **1,200 clips · 6 Deaf signers · 71 minutes of signing** - 200 clips per signer
-- **A 201-phrase parallel grid** across five of the six signers: the same sentence, signed by each,
-  so signer variation can be isolated from phrase variation. The sixth contributes 200 declarative
-  sentences on a separate prompt set, a second register
-- **127,545 frames**, 3,788 gloss tokens, 724 unique glosses
+- **2,400 clips · 8 Deaf signers · 180 minutes of signing** - 300 clips per signer
+- **A 302-phrase parallel grid** across five of the eight signers: the same sentence, signed by each,
+  so signer variation can be isolated from phrase variation. The other three each contribute 300
+  sentences on their own prompt sets, disjoint from the grid and from each other
+- **323,872 frames**, 10,441 gloss tokens, 1,501 unique glosses
+- **Hand slots verified against the pose on every clip** (v0.4 fixes the crossed slots of v0.1 to v0.3)
 - `(n_frames, 128, 3)` keypoint tensors - MediaPipe Hands, Pose, Face and FACE_OVAL silhouette
 - **Privacy-preserving by design** - eyes, mouth and head outline only, no internal facial features
 - Gold-standard gloss segmentation with temporal boundaries
@@ -45,14 +46,15 @@ the training set:
 
 | Training signers | Held-out accuracy | Macro-F1 |
 |---|---|---|
-| 1 | 29% | 0.17 |
-| 4 | 63% | 0.47 |
-| **6** | **69%** | **0.57** |
+| 1 | 42% | 0.28 |
+| 4 | 73% | 0.65 |
+| **8** | **81%** | **0.74** |
 
-A signer the model *has* seen scores 73%, so the stranger gap closes from 43 points at one training
-signer to **3 points at six**, and the curve has not flattened.
+A signer the model *has* seen scores 83%, so at eight training signers the stranger gap is
+**1 point**. A second stranger, same protocol, reaches 69%.
 
-Signer diversity, not clip count, is what moves cross-signer generalization. Sign language AI is
+Adding signers is what moves cross-signer generalization (the v0.4 benchmark is honest that it does
+not yet separate signer diversity from volume). Sign language AI is
 **data-bound, not model-bound**. That is the whole thesis behind CLERC, and the benchmark to
 reproduce it ships inside the dataset.
 
